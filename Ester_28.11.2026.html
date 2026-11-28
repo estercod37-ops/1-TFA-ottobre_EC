@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITALIANO L2 – Imparo giocando!</title>
+<style>
+:root{--blue:#245b86;--pale:#edf5fb;--ink:#203040;--green:#24734b;--red:#a43c3c}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{background:var(--blue);color:white;padding:22px max(18px,calc((100% - 1050px)/2))}
+header h1{margin:0;font-size:clamp(22px,4vw,30px)}header p{margin:5px 0 0}
+main{max-width:1050px;margin:24px auto;padding:0 16px}
+.card{background:white;border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 4px 18px #18344d12}
+h2{margin-top:0;color:var(--blue)}label{display:block;font-weight:700;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #bdcbd7;border-radius:8px;font-size:16px}
+button{border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:white;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button.secondary{background:#e5edf4;color:#24445e}button.green{background:var(--green)}button.red{background:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{background:#e3ebf2;color:#25445d}.tab.active{background:var(--blue);color:white}
+.notice{background:var(--pale);padding:13px;border-radius:9px;margin:12px 0}
+.status{font-weight:700}.timer{font-size:24px;font-weight:700;color:var(--red)}
+iframe{width:100%;height:500px;border:0;border-radius:8px;background:#f5f5f5}
+.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.small{font-size:13px;color:#526779}.reportline{border-bottom:1px solid #dce4ea;padding:7px 0}
+#teacherPanel{border:2px solid #d6e4ef}
+@media print{body{background:white}header,.no-print,#teacherPanel{display:none!important}main{max-width:none;margin:0}.card{box-shadow:none;border:0;padding:0}#reportView{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ITALIANO L2 – Imparo giocando!</h1>
+  <p>Percorso interattivo per ampliare il lessico italiano e imparare a coniugare i verbi regolari in -ARE al presente indicativo.</p>
+</header>
+<main>
+  <div class="tabs no-print" id="tabs"></div>
+
+  <section class="card" id="sheet0">
+    <h2>Benvenuto/a!</h2>
+    <p>Inserisci i tuoi dati prima di iniziare il percorso.</p>
+    <div class="grid">
+      <div><label for="nome">Nome</label><input id="nome" autocomplete="given-name"></div>
+      <div><label for="cognome">Cognome</label><input id="cognome" autocomplete="family-name"></div>
+      <div><label for="classe">Classe</label><input id="classe"></div>
+    </div>
+    <div class="notice">Svolgi le attività di lessico e sui verbi regolari in -ARE al presente indicativo. Hai a disposizione 2 minuti per ogni esercizio. Al termine, indica quante risposte sono corrette e quante sono sbagliate.</div>
+    <button class="green" onclick="startPath()">Inizia il percorso</button>
+    <button id="timeoutReportBtn" class="secondary hidden" onclick="showSheet(4)">Apri il report</button>
+  </section>
+
+  <section class="card hidden" id="sheet1">
+    <h2>Scheda 1 – Esercizio 1</h2>
+    <p>Apri l'attività, svolgi il gioco e, quando hai terminato correttamente, premi il pulsante di conferma.</p>
+    <div class="notice"><span class="status" id="status0">Attività in corso</span> <span class="timer" id="timer0"></span></div>
+    <iframe title="LearningApps esercizio 1" src="https://learningapps.org/watch?v=pxtj2yge226" allowfullscreen></iframe>
+    <div class="grid answer-counts">
+      <div><label for="correct0">Risposte corrette</label><input id="correct0" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+      <div><label for="wrong0">Risposte sbagliate</label><input id="wrong0" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+    </div>
+    <p class="small">Al termine del gioco, inserisci il numero di risposte corrette e sbagliate indicato dall'attività.</p>
+    <p class="small">Quando LearningApps indica che hai completato correttamente il gioco, conferma qui sotto.</p>
+    <button class="green" onclick="confirmDone(0)">Ho completato correttamente</button>
+  </section>
+
+  <section class="card hidden" id="sheet2">
+    <h2>Scheda 2 – Esercizio 2</h2>
+    <p>Svolgi l'attività proposta. Puoi passare oltre solo dopo aver completato correttamente l'esercizio, secondo le impostazioni del docente.</p>
+    <div class="notice"><span class="status" id="status1">Attività in corso</span> <span class="timer" id="timer1"></span></div>
+    <iframe title="LearningApps esercizio 2" src="https://learningapps.org/watch?v=pcmh3zi0526" allowfullscreen></iframe>
+    <div class="grid answer-counts">
+      <div><label for="correct1">Risposte corrette</label><input id="correct1" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+      <div><label for="wrong1">Risposte sbagliate</label><input id="wrong1" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+    </div>
+    <p class="small">Al termine del gioco, inserisci il numero di risposte corrette e sbagliate indicato dall'attività.</p>
+    <button class="green" onclick="confirmDone(1)">Ho completato correttamente</button>
+  </section>
+
+  <section class="card hidden" id="sheet3">
+    <h2>Scheda 3 – Esercizio 3</h2>
+    <p>Svolgi l'ultima attività e conferma il completamento corretto.</p>
+    <div class="notice"><span class="status" id="status2">Attività in corso</span> <span class="timer" id="timer2"></span></div>
+    <iframe title="LearningApps esercizio 3" src="https://learningapps.org/watch?v=paz9h79hn26" allowfullscreen></iframe>
+    <div class="grid answer-counts">
+      <div><label for="correct2">Risposte corrette</label><input id="correct2" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+      <div><label for="wrong2">Risposte sbagliate</label><input id="wrong2" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+    </div>
+    <p class="small">Al termine del gioco, inserisci il numero di risposte corrette e sbagliate indicato dall'attività.</p>
+    <button class="green" onclick="confirmDone(2)">Ho completato correttamente</button>
+  </section>
+
+  <section class="card hidden" id="sheet4">
+    <div id="reportView">
+      <h2>Report finale</h2>
+      <p>Il percorso è terminato. Controlla i dati e stampa o salva il report in PDF.</p>
+      <div id="reportContent"></div>
+    </div>
+    <div class="no-print">
+      <button class="green" onclick="printReport()">Stampa / salva report in PDF</button>
+      <button class="secondary" onclick="replay()">Gioca di nuovo</button>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <button class="secondary" onclick="openTeacher()">Area docente</button>
+    <div id="teacherPanel" class="hidden card">
+      <h2>Impostazioni docente</h2>
+      <div id="loginBox">
+        <label for="password">Password docente</label>
+        <input id="password" type="password" placeholder="Inserisci la password">
+        <button onclick="loginTeacher()">Accedi</button>
+        <p class="small" id="loginError"></p>
+      </div>
+      <div id="settingsBox" class="hidden">
+        <label for="pathMode">Modalità di svolgimento</label>
+        <select id="pathMode">
+          <option value="sequential">Percorso obbligatorio: dalla prima alla terza attività</option>
+          <option value="free">L'alunno sceglie liberamente l'ordine delle attività</option>
+        </select>
+        <div class="notice">Timer fisso: 2 minuti (120 secondi) per ciascun esercizio. Il conto alla rovescia è visibile durante l’attività.</div>
+        <button class="green" onclick="saveSettings()">Salva impostazioni</button>
+        <button class="secondary" onclick="closeTeacher()">Chiudi area docente</button>
+        <p class="small">La modalità scelta si applica al percorso successivo. Il limite di tempo resta fissato a 2 minuti per esercizio.</p>
+      </div>
+    </div>
+  </section>
+  <p class="small no-print">Nota: LearningApps è incorporato in una pagina esterna e non consente a questa app di leggere automaticamente punteggi o risposte. Il completamento e il conteggio delle risposte corrette/sbagliate vengono quindi registrati tramite conferma e inserimento manuale.</p>
+</main>
+<script>
+const exerciseNames=["Esercizio 1","Esercizio 2","Esercizio 3"];
+const TIME_LIMIT=120;
+let settings={mode:"sequential"},sessions=[],currentSession=null;
+let completed=[false,false,false],attempts=[0,0,0],elapsed=[0,0,0];
+let remaining=[120,120,120],intervals=[null,null,null],active=[false,false,false];
+let timedOut=false,currentSheet=0,reportPrinted=false,correct=[0,0,0],wrong=[0,0,0];
+
+function buildTabs(){
+ const tabs=document.getElementById("tabs");tabs.innerHTML="";
+ ["Inizio","Attività 1","Attività 2","Attività 3","Report"].forEach((t,i)=>{
+  const b=document.createElement("button");b.className="tab"+(i===currentSheet?" active":"");b.textContent=t;
+  b.disabled=!canOpen(i);b.onclick=()=>showSheet(i);tabs.appendChild(b);
+ });
+}
+function canOpen(i){
+ if(i===0)return true;
+ if(i===4)return timedOut||completed.every(Boolean)||sessions.length>0;
+ if(settings.mode==="free")return true;
+ return i===1||completed.slice(0,i-1).every(Boolean);
+}
+function showSheet(i){
+ if(!canOpen(i))return;
+ currentSheet=i;for(let n=0;n<5;n++)document.getElementById("sheet"+n).classList.toggle("hidden",n!==i);
+ buildTabs();if(i>=1&&i<=3)beginExercise(i-1);if(i===4)makeReport();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function startPath(){
+ if(!document.getElementById("nome").value.trim()||!document.getElementById("cognome").value.trim()||!document.getElementById("classe").value.trim()){alert("Inserisci nome, cognome e classe.");return;}
+ currentSession={started:new Date(),finished:null,results:[],attempts:[0,0,0],elapsed:[0,0,0],correct:[0,0,0],wrong:[0,0,0],outcome:"In corso"};
+ completed=[false,false,false];attempts=[0,0,0];elapsed=[0,0,0];correct=[0,0,0];wrong=[0,0,0];timedOut=false;active=[false,false,false];
+ document.getElementById("timeoutReportBtn").classList.add("hidden");
+ for(let i=0;i<3;i++){document.getElementById("correct"+i).value=0;document.getElementById("wrong"+i).value=0;document.getElementById("status"+i).textContent="Attività in corso";}
+ showSheet(1);
+}
+function beginExercise(i){
+ if(completed[i]||timedOut||active[i])return;
+ active[i]=true;attempts[i]++;remaining[i]=TIME_LIMIT;
+ const timer=document.getElementById("timer"+i);timer.textContent=" – "+formatTime(remaining[i]);
+ intervals[i]=setInterval(()=>{elapsed[i]++;remaining[i]--;timer.textContent=" – "+formatTime(remaining[i]);if(remaining[i]<=0)expire(i);},1000);
+}
+function stopTimer(i){if(intervals[i])clearInterval(intervals[i]);intervals[i]=null;active[i]=false;}
+function readCounts(i){
+ correct[i]=Math.max(0,parseInt(document.getElementById("correct"+i).value,10)||0);
+ wrong[i]=Math.max(0,parseInt(document.getElementById("wrong"+i).value,10)||0);
+}
+function confirmDone(i){
+ if(timedOut||completed[i])return;
+ if(settings.mode==="sequential"&&i>0&&!completed.slice(0,i).every(Boolean)){alert("Completa prima l'esercizio precedente.");return;}
+ readCounts(i);stopTimer(i);completed[i]=true;document.getElementById("status"+i).textContent="Completato";
+ if(currentSession)currentSession.results[i]="Completato";
+ buildTabs();if(settings.mode==="sequential"){if(i<2)showSheet(i+2);else finishPath();}
+ else if(completed.every(Boolean))finishPath();else alert("Completamento registrato. Puoi scegliere un'altra attività.");
+}
+function expire(i){
+ stopTimer(i);timedOut=true;completed[i]=false;readCounts(i);
+ document.getElementById("status"+i).textContent="Tempo scaduto – esercizio non superato";
+ for(let j=0;j<3;j++)stopTimer(j);
+ if(currentSession){
+  currentSession.finished=new Date();currentSession.outcome="Non completato – tempo scaduto";
+  currentSession.results=exerciseNames.map((_,k)=>completed[k]?"Completato":(k===i?"Tempo scaduto":"Non svolto"));
+  currentSession.attempts=[...attempts];currentSession.elapsed=[...elapsed];currentSession.correct=[...correct];currentSession.wrong=[...wrong];
+  sessions.push(currentSession);currentSession=null;
+ }
+ alert("Tempo scaduto! L'esercizio non è superato. Torni alla pagina iniziale; da lì puoi aprire il report.");
+ document.getElementById("timeoutReportBtn").classList.remove("hidden");showSheet(0);
+}
+function finishPath(){
+ if(currentSession){
+  currentSession.finished=new Date();currentSession.outcome="Completato";currentSession.results=completed.map(x=>x?"Completato":"Non completato");
+  currentSession.attempts=[...attempts];currentSession.elapsed=[...elapsed];currentSession.correct=[...correct];currentSession.wrong=[...wrong];
+  sessions.push(currentSession);currentSession=null;
+ }
+ showSheet(4);
+}
+function formatTime(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function makeReport(){
+ let out=`<div class="reportline"><b>Alunno:</b> ${esc(document.getElementById("nome").value)} ${esc(document.getElementById("cognome").value)}</div>
+ <div class="reportline"><b>Classe:</b> ${esc(document.getElementById("classe").value)}</div><div class="reportline"><b>Data report:</b> ${new Date().toLocaleString("it-IT")}</div>`;
+ sessions.forEach((s,k)=>{
+  out+=`<h3>Sessione ${k+1}</h3><div class="reportline"><b>Esito:</b> ${esc(s.outcome||"In corso")}</div>
+  <div class="reportline"><b>Inizio:</b> ${s.started?new Date(s.started).toLocaleString("it-IT"):"—"}</div>
+  <div class="reportline"><b>Fine:</b> ${s.finished?new Date(s.finished).toLocaleString("it-IT"):"—"}</div>`;
+  exerciseNames.forEach((name,i)=>{out+=`<div class="reportline"><b>${name}:</b> ${esc((s.results||[])[i]||"Non svolto")} · Tentativi: ${(s.attempts||[])[i]||0} · Tempo impiegato: ${formatTime((s.elapsed||[])[i]||0)} · Risposte corrette: ${(s.correct||[])[i]||0} · Risposte sbagliate: ${(s.wrong||[])[i]||0}</div>`;});
+ });
+ document.getElementById("reportContent").innerHTML=out;
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function printReport(){makeReport();window.print();reportPrinted=true;}
+function replay(){
+ if(currentSession){currentSession.finished=new Date();currentSession.outcome="Interrotto";currentSession.results=completed.map(x=>x?"Completato":"Non completato");
+ currentSession.attempts=[...attempts];currentSession.elapsed=[...elapsed];currentSession.correct=[...correct];currentSession.wrong=[...wrong];sessions.push(currentSession);currentSession=null;}
+ completed=[false,false,false];attempts=[0,0,0];elapsed=[0,0,0];correct=[0,0,0];wrong=[0,0,0];timedOut=false;active=[false,false,false];
+ currentSession={started:new Date(),results:[],attempts:[],elapsed:[],correct:[],wrong:[],outcome:"In corso"};showSheet(1);
+}
+function openTeacher(){document.getElementById("teacherPanel").classList.toggle("hidden");}
+function loginTeacher(){
+ if(document.getElementById("password").value==="doc2026"){document.getElementById("loginBox").classList.add("hidden");document.getElementById("settingsBox").classList.remove("hidden");document.getElementById("pathMode").value=settings.mode;}
+ else document.getElementById("loginError").textContent="Password non corretta.";
+}
+function saveSettings(){settings.mode=document.getElementById("pathMode").value;alert("Impostazioni salvate per il prossimo percorso.");closeTeacher();}
+function closeTeacher(){document.getElementById("teacherPanel").classList.add("hidden");document.getElementById("password").value="";}
+window.addEventListener("beforeunload",e=>{if(currentSession&&!reportPrinted){e.preventDefault();e.returnValue="Prima di uscire, stampa o salva il report finale.";}});buildTabs();
+</script>
+</body>
+</html>
