@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITALIANO L2 – Imparo giocando!</title>
+<style>
+:root{--ink:#24304a;--muted:#66738d;--blue:#4778e8;--purple:#8062d8;--paper:#fff;--line:#e7eaf3;--shadow:0 18px 50px #34446b18}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 8% 4%,#e4f4ff 0,transparent 30%),radial-gradient(circle at 95% 15%,#f0e9ff 0,transparent 28%),#f7f8fc;min-height:100vh}
+header{padding:26px 20px 10px;text-align:center}.brand{display:inline-flex;padding:8px 14px;border:1px solid #e6e9f4;background:#ffffffb8;border-radius:99px;color:#586887;font-size:.82rem;font-weight:750;letter-spacing:.04em}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.04;margin:17px 0 9px;letter-spacing:-.045em}h1 span{background:linear-gradient(100deg,var(--blue),var(--purple));color:transparent;background-clip:text}
+.sub{color:var(--muted);margin:0 auto;max-width:650px;line-height:1.6}main{width:min(980px,calc(100% - 28px));margin:24px auto 60px}
+.panel{background:var(--paper);border:1px solid #e9ecf4;border-radius:25px;padding:clamp(18px,4vw,32px);box-shadow:var(--shadow);margin-bottom:18px}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--purple)}
+h2{margin:7px 0 9px;font-size:1.55rem;letter-spacing:-.025em}.muted{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:7px;font-size:.86rem;font-weight:700;color:#53617c}
+input,select{width:100%;border:1px solid #dfe4ef;border-radius:12px;padding:12px 13px;font:inherit;color:var(--ink);background:#fbfcff;outline:none}
+button{border:0;border-radius:13px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;transition:.18s}button:hover{transform:translateY(-1px)}
+.primary{background:linear-gradient(100deg,var(--blue),var(--purple));color:white;box-shadow:0 8px 20px #6c70d533}.soft{background:#eef2ff;color:#4b5fb1}.ghost{background:#f4f6fa;color:#5e6a82}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}
+.home-fab{position:fixed;top:14px;right:14px;z-index:9999;border:1px solid #dfe4ef;background:#fff;color:#4b5fb1;border-radius:999px;padding:10px 15px;box-shadow:0 6px 20px #34446b22}.home-fab:hover{background:#f4f6ff}
+.danger{background:#fff0f0;color:#a33d3d}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.step{height:8px;border-radius:99px;background:#edf0f7;overflow:hidden}.step>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:width .25s}
+.timer{display:flex;align-items:center;gap:11px;background:#f2f5ff;border:1px solid #e5eaff;border-radius:17px;padding:10px 14px}.timer strong{font-variant-numeric:tabular-nums;font-size:1.35rem}.timer small{display:block;color:var(--muted);font-size:.7rem}.timer.warn{background:#fff5e8;border-color:#ffe0b7;color:#9b5b16}.timer.off{background:#f4f6f9;color:#7a8497}
+.game-frame{margin:18px 0 14px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fbfcff}.game-frame iframe{display:block;width:100%;height:500px;border:0}
+.notice{padding:12px 14px;border-radius:13px;background:#f5f7fc;color:#68748b;font-size:.9rem;line-height:1.5}.notice.good{background:#eaf8f1;color:#26714f}.notice.warn{background:#fff5e8;color:#8a5a1b}
+.results{width:100%;border-collapse:collapse;margin-top:14px}.results th,.results td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}.results th{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.teacher{background:#f8f7ff;border:1px solid #e9e3ff;border-radius:17px;padding:16px;margin-top:16px}.teacher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}\n.choice-list{display:grid;gap:9px;margin:12px 0}.choice{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fbfcff}.choice input{width:auto;margin-top:4px}.activity-picker{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.activity-picker button[disabled]{opacity:.42;cursor:not-allowed;transform:none}.print-required{border:1px solid #f4d6a5;background:#fff8ed;color:#80541c;padding:14px;border-radius:14px;line-height:1.5}.objective{padding:12px 0;border-top:1px solid #e9e3ff;line-height:1.55}.objective h3{margin:0 0 6px;font-size:1rem}.objective p{margin:5px 0}.objective ol{margin:7px 0;padding-left:22px}
+footer{text-align:center;color:#8a93a6;font-size:.8rem;padding:0 16px 30px}
+@media(max-width:650px){.grid,.teacher-grid{grid-template-columns:1fr}.game-frame iframe{height:500px}.panel{border-radius:20px}.progress-head{align-items:flex-start}.home-fab{top:8px;right:8px;padding:9px 12px;font-size:.88rem}}
+@media print{body{background:white}.no-print,header .brand{display:none!important}main{width:100%;margin:0}.panel{box-shadow:none;border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ PERCORSO INTERATTIVO · ITALIANO L2</div>
+<h1>Imparo <span>giocando!</span></h1>
+<p class="sub">Un piccolo percorso per ampliare il lessico italiano e allenarsi con i verbi regolari in <b>-ARE</b> al presente indicativo.</p></header>
+<button id="homeButton" class="home-fab no-print hidden" type="button" onclick="goHome()" aria-label="Torna alla pagina iniziale">⌂ Home</button>
+<main>
+<section id="welcome" class="panel">
+<div class="eyebrow">Benvenuto/a</div><h2>Pronto/a a metterti in gioco?</h2>
+<p class="muted">Inserisci i tuoi dati: al termine potrai consultare e stampare il riepilogo delle tre attività.</p>
+<div class="grid">
+<label class="field">Nome<input id="first" autocomplete="given-name" placeholder="Il tuo nome"></label>
+<label class="field">Cognome<input id="last" autocomplete="family-name" placeholder="Il tuo cognome"></label>
+<label class="field">Classe<input id="class" placeholder="Es. 1ª A"></label></div>
+<div class="notice" style="margin-top:16px">⏱️ Il tempo a disposizione è stabilito dal docente. Se il timer è disattivato, potrai svolgere l'attività senza limite di tempo.</div>
+<div class="actions"><button class="primary" onclick="startPath()">Inizia il percorso →</button><button class="soft" onclick="openTeacher()">⚙ Area docente</button></div>
+</section>
+<section id="game" class="panel hidden">
+<div class="progress-head"><div><div class="eyebrow" id="stepLabel">SCHEDA 1 DI 3</div><h2 id="gameTitle">Coniuga i verbi</h2><p id="activityTitle" class="muted" style="margin:0">Verbi regolari in -ARE (L2)</p></div>
+<div class="timer" id="timerBox"><div>◷</div><div><strong id="clock">02:00</strong><small id="timerCaption">TEMPO RIMANENTE</small></div></div></div>
+<div class="steps"><div class="step"><i id="p1"></i></div><div class="step"><i id="p2"></i></div><div class="step"><i id="p3"></i></div></div>\n<div id="activityPicker" class="activity-picker hidden" aria-label="Scegli una scheda"></div>
+<p class="muted">Svolgi il gioco qui sotto. La scheda si sblocca soltanto quando LearningApps comunica che hai risolto correttamente l'attività.</p>
+<div class="game-frame"><iframe id="learningApp" title="Attività LearningApps" style="border:0;width:100%;height:500px" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe></div>
+<div id="gameNotice" class="notice" style="margin-top:14px" aria-live="polite">In attesa del completamento automatico da LearningApps. Non devi inserire punteggi manualmente.</div>
+<div class="actions no-print"><button class="ghost" onclick="goHome()">⌂ Pagina iniziale</button><button id="nextButton" class="soft hidden" onclick="nextActivity()">Prossima scheda →</button></div>
+</section>
+<section id="report" class="panel hidden">
+<div class="eyebrow">Percorso completato</div><h2>Il tuo report finale ✨</h2><p class="muted" id="reportStudent"></p>
+<div class="notice good">Hai raggiunto la fine del percorso. Controlla il riepilogo e stampa o salva il report in PDF.</div>
+<table class="results"><thead><tr><th>Attività</th><th>Esito</th><th>Tentativi</th><th>Corrette</th><th>Errate</th><th>Tempo</th></tr></thead><tbody id="reportRows"></tbody><tfoot><tr><th>Totale</th><th id="totalStatus">—</th><th id="totalCorrect">—</th><th id="totalWrong">—</th></tr></tfoot></table>
+<div class="print-required" id="printRequired">⚠️ Prima di uscire dal percorso, stampa o salva il report in PDF. Il browser non permette a una pagina web di imporre fisicamente la stampa, ma ti chiederà conferma se provi a chiudere la pagina senza aver aperto la stampa.</div>\n<div class="actions no-print"><button class="primary" id="downloadButton" onclick="downloadReport()">↓ Scarica report</button><button class="soft" id="printButton" onclick="printReport()">⎙ Stampa / Salva PDF</button><button class="soft" id="replayButton" onclick="replayPath()" disabled>Gioca di nuovo</button></div>
+</section>
+<section id="teacher" class="panel hidden no-print">
+<div class="eyebrow">Impostazioni riservate</div><h2>Area docente</h2><p class="muted">Configura i tempi e consulta gli obiettivi didattici delle tre attività.</p>
+<div id="teacherLogin"><label class="field" style="max-width:330px">Password docente<input type="password" id="teacherPassword" placeholder="Inserisci la password"></label>
+<div class="actions"><button class="primary" onclick="unlockTeacher()">Accedi</button><button class="ghost" onclick="closeTeacher()">Chiudi</button></div><div id="loginError" class="notice hidden" style="margin-top:12px">Password non corretta.</div></div>
+<div id="teacherSettings" class="hidden">
+<div class="teacher"><b>Modalità di svolgimento delle schede</b>
+<p class="muted" style="margin:5px 0 10px">Scegli se l'alunno deve seguire un ordine stabilito oppure può decidere autonomamente quale attività svolgere. Può proseguire anche se l'attività è incompleta: il report la segnalerà come ERRORE.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="progression" value="sequential"><span><b>Percorso obbligatorio in ordine</b><br><span class="muted">L'alunno svolge la scheda 2, poi la 3 e infine la 4. Non può passare alla successiva senza aver risolto quella corrente.</span></span></label>
+<label class="choice"><input type="radio" name="progression" value="free"><span><b>Scelta libera dell'alunno</b><br><span class="muted">L'alunno sceglie quale delle tre attività svolgere. Ogni scheda risulta completata solo dopo la conferma di LearningApps; può cambiare attività in qualsiasi momento.</span></span></label>
+</div></div>
+<div class="teacher"><b>Timer per ogni scheda</b><p class="muted" style="margin:5px 0 13px">Imposta la durata in minuti e secondi. Usa 0 minuti e 0 secondi per nessun limite. La scadenza del timer non registra il superamento e non sblocca la scheda successiva.</p><div class="teacher-grid" id="timerSettings"></div></div>
+<div class="teacher"><b>Report degli alunni</b>
+<p class="muted">I report delle sessioni svolte su questo dispositivo sono consultabili qui nell’area docente.</p>
+<div class="actions"><button class="soft" type="button" onclick="renderTeacherReports()">Aggiorna elenco report</button><button class="soft" type="button" onclick="downloadAllTeacherReports()">Scarica archivio report</button><button class="danger" type="button" onclick="clearTeacherReports()">Elimina tutti i report</button></div>
+<div id="teacherReports" style="overflow-x:auto;margin-top:12px"></div></div>
+<div class="teacher"><b>Obiettivi didattici</b>
+<div class="objective"><h3>App 1 – Coniugazione dei verbi regolari in -ARE</h3><p><b>Obiettivo macro:</b> Il ragazzo straniero, per il quale l’italiano è L2, impara a coniugare correttamente i verbi regolari in <b>-ARE</b> al presente indicativo.</p><b>Obiettivi micro:</b><ol><li>Il ragazzo riconosce i pronomi personali.</li><li>Il ragazzo associa ogni pronome personale alla forma corretta del verbo.</li><li>Il ragazzo riconosce e utilizza le desinenze corrette dei verbi in <b>-ARE</b>.</li></ol></div>
+<div class="objective"><h3>App 2 – Associazione tra verbi e immagini</h3><p><b>Obiettivo macro:</b> Il ragazzo straniero, per il quale l’italiano è L2, amplia il proprio vocabolario attraverso il riconoscimento dei verbi e delle azioni corrispondenti.</p><b>Obiettivi micro:</b><ol><li>Il ragazzo riconosce i verbi attraverso le immagini.</li><li>Il ragazzo associa ogni verbo all’immagine che rappresenta la sua azione.</li><li>Il ragazzo comprende il significato dei nuovi verbi e ne memorizza la forma scritta.</li></ol></div>
+<div class="objective"><h3>App 3 – Completamento delle frasi</h3><p><b>Obiettivo macro:</b> Il ragazzo straniero, per il quale l’italiano è L2, impara a utilizzare correttamente i verbi regolari in <b>-ARE</b> al presente indicativo all’interno di semplici frasi.</p><b>Obiettivi micro:</b><ol><li>Il ragazzo comprende il significato di semplici frasi.</li><li>Il ragazzo riconosce il soggetto all’interno della frase.</li><li>Il ragazzo completa le frasi con la forma corretta del verbo in base al soggetto.</li></ol></div>
+</div>
+<div class="actions"><button class="primary" onclick="saveTeacher()">Salva impostazioni</button><button class="ghost" onclick="closeTeacher()">Chiudi</button></div><div id="savedMessage" class="notice good hidden" style="margin-top:12px">Impostazioni salvate su questo dispositivo.</div>
+</div></section>
+</main><footer>ITALIANO L2 · Imparo giocando!</footer>
+<script>
+const apps=[
+ {nav:"Coniuga i verbi",title:"Verbi regolari in -ARE (L2)",url:"https://learningapps.org/watch?v=pxtj2yge226"},
+ {nav:"Associazione tra verbi e immagini",title:"Associa ogni verbo all'immagine corretta",url:"https://learningapps.org/watch?v=pcmh3zi0526"},
+ {nav:"Completamento delle frasi",title:"Completa le frasi con il verbo corretto",url:"https://learningapps.org/watch?v=paz9h79hn26"}
+];
+const defaults={timers:[120,120,120],progression:"sequential"};
+function loadSettings(){try{return {...defaults,...JSON.parse(localStorage.getItem("l2teacher")||"{}")}}catch(e){return {...defaults}}}
+let settings=loadSettings(),index=0,seconds=0,interval=null,student={},lastChecked=null,solvedForCurrent=false;
+let sessions=[],currentRun=null,reportReady=false,printOpened=false;
+function show(id){["welcome","game","report","teacher"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));const home=document.getElementById("homeButton");if(home)home.classList.toggle("hidden",id==="welcome")}
+function startPath(){const first=document.getElementById("first").value.trim(),last=document.getElementById("last").value.trim(),cl=document.getElementById("class").value.trim();if(!first||!last||!cl){alert("Inserisci nome, cognome e classe prima di iniziare.");return}student={first,last,cl};sessions=[];beginRun();index=0;show("game");loadActivity()}
+function beginRun(){currentRun={startedAt:new Date(),activities:apps.map(()=>({passed:false,attempts:0,correct:null,wrong:null,seconds:0,status:"Non svolta"}))};}
+function elapsedForCurrent(){if(!currentRun||!currentRun.activities[index].startedAt)return 0;return Math.max(0,Math.round((Date.now()-currentRun.activities[index].startedAt)/1000))}
+function loadActivity(){
+ clearInterval(interval);lastChecked=null;solvedForCurrent=false;
+ const a=apps[index],rec=currentRun.activities[index];if(!rec.startedAt)rec.startedAt=new Date();
+ document.getElementById("stepLabel").textContent=`SCHEDA ${index+1} DI 3`;
+ document.getElementById("gameTitle").textContent=a.nav;document.getElementById("activityTitle").textContent=a.title;
+ document.getElementById("learningApp").src=a.url;
+ document.getElementById("nextButton").classList.remove("hidden");
+ document.getElementById("nextButton").textContent=settings.progression==="free"?"Registra esito e torna alla scelta":"Prossima scheda →";
+ setNotice("Quando hai finito, premi «Prossima scheda». Se l’attività è incompleta, nel report docente comparirà ERRORE.","");
+ for(let i=0;i<3;i++)document.getElementById("p"+(i+1)).style.width=currentRun.activities[i].passed?"100%":"0%";
+ renderPicker();
+ const limit=Math.max(0,Number(settings.timers[index]??120));seconds=limit;
+ const box=document.getElementById("timerBox");box.classList.toggle("off",limit===0);box.classList.remove("warn");
+ document.getElementById("timerCaption").textContent=limit===0?"NESSUN LIMITE":"TEMPO RIMANENTE";renderClock();
+ if(limit>0){interval=setInterval(()=>{seconds--;renderClock();if(seconds<=20)box.classList.add("warn");if(seconds<=0){clearInterval(interval);timeoutActivity()}},1000)}
+}
+function renderClock(){document.getElementById("clock").textContent=Number(settings.timers[index])===0?"∞":`${String(Math.floor(Math.max(0,seconds)/60)).padStart(2,"0")}:${String(Math.max(0,seconds)%60).padStart(2,"0")}`}
+function setNotice(t,c){const n=document.getElementById("gameNotice");n.className="notice"+(c?" "+c:"");n.textContent=t}
+function renderPicker(){
+ const box=document.getElementById("activityPicker");box.classList.toggle("hidden",settings.progression!=="free");
+ box.innerHTML="";
+ if(settings.progression==="free")apps.forEach((a,i)=>{const b=document.createElement("button");b.className=i===index?"primary":"soft";b.textContent=`${i+1}. ${a.nav}${currentRun.activities[i].passed?" ✓":""}`;b.onclick=()=>{if(i!==index){const rec=currentRun.activities[index];if(!rec.passed){rec.status="ERRORE – incompleta";rec.seconds+=elapsedForCurrent();rec.attempts=Math.max(rec.attempts,1)}clearInterval(interval);index=i;loadActivity()}};box.appendChild(b)});
+}
+function revealNextButton(){
+ const b=document.getElementById("nextButton");
+ b.textContent=settings.progression==="free"?"Torna alla scelta delle schede":index===2?"Vai al report finale →":"Prossima scheda →";
+ b.classList.remove("hidden");
+ if(settings.progression==="free")renderPicker();
+}
+function handleLearningAppsMessage(event){
+ if(event.origin!=="https://learningapps.org"||event.source!==document.getElementById("learningApp").contentWindow||typeof event.data!=="string")return;
+ const parts=event.data.split("|"),type=parts[0];
+ if(!["AppChecked","AppCompleted","AppSolved"].includes(type))return;
+ const rec=currentRun?.activities[index];if(!rec)return;
+ if(type==="AppChecked"){
+   // Esempio: AppChecked|ID|punteggio|1;1;0;...|1
+   const flags=(parts[3]||"").split(";").filter(x=>x==="0"||x==="1");
+   if(flags.length){
+     lastChecked={correct:flags.filter(x=>x==="1").length,wrong:flags.filter(x=>x==="0").length};
+     rec.correct=lastChecked.correct;rec.wrong=lastChecked.wrong;
+     rec.attempts=Math.max(rec.attempts,1);
+   }
+   return;
+ }
+ if(type==="AppCompleted"){
+   // AppCompleted indica che LearningApps ha registrato un tentativo/consegna.
+   // Consente di proseguire anche se le risposte non sono tutte corrette.
+   clearInterval(interval);
+   rec.passed=true;
+   rec.status="Consegnata";
+   rec.seconds+=elapsedForCurrent();
+   rec.attempts=Math.max(rec.attempts,1);
+   document.getElementById("p"+(index+1)).style.width="100%";
+   setNotice("Attività registrata. Puoi proseguire anche se alcune risposte sono sbagliate.","good");
+   revealNextButton();
+   return;
+ }
+ if(type==="AppSolved"){
+   // Se arriva anche AppSolved, il report distingue il superamento corretto dalla semplice consegna.
+   clearInterval(interval);
+   rec.passed=true;rec.status="Risolta correttamente";
+   rec.seconds+=elapsedForCurrent();
+   rec.attempts=Math.max(rec.attempts,1);
+   if(lastChecked){rec.correct=lastChecked.correct;rec.wrong=lastChecked.wrong}
+   document.getElementById("p"+(index+1)).style.width="100%";
+   setNotice("Attività risolta correttamente e registrata. Puoi proseguire.","good");
+   revealNextButton();
+ }
+}
+window.addEventListener("message",handleLearningAppsMessage);
+function timeoutActivity(){
+ const rec=currentRun.activities[index];
+ if(!rec.passed){rec.status="ERRORE – tempo scaduto/incompleta";rec.seconds+=elapsedForCurrent();rec.attempts=Math.max(rec.attempts,1)}
+ setNotice("Tempo scaduto: l'attività è registrata come ERRORE. Si passa alla scheda successiva.","warn");
+ setTimeout(()=>{if(settings.progression==="free"){document.getElementById("nextButton").classList.remove("hidden");document.getElementById("nextButton").textContent="Registra esito e torna alla scelta"}else if(index===2){finishRun("completed")}else{index++;loadActivity()}},900);
+}
+function nextActivity(){
+ const rec=currentRun.activities[index];
+ if(!rec.passed){rec.status="ERRORE – incompleta";rec.seconds+=elapsedForCurrent();rec.attempts=Math.max(rec.attempts,1)}
+ clearInterval(interval);
+ if(settings.progression==="free"){
+   if(currentRun.activities.every(x=>x.status!=="Non svolta")){finishRun("completed")}
+   else{setNotice("Esito registrato. Scegli un'altra attività.","");document.getElementById("nextButton").classList.add("hidden");renderPicker()}
+   return;
+ }
+ if(index===2){finishRun("completed");return}
+ index++;loadActivity()
+}
+function loadReportArchive(){try{return JSON.parse(localStorage.getItem("l2reports")||"[]")}catch(e){return []}}
+function finishRun(reason){
+ clearInterval(interval);document.getElementById("learningApp").src="about:blank";
+ currentRun.finishedAt=new Date();currentRun.reason=reason;
+ currentRun.duration=Math.max(0,Math.round((currentRun.finishedAt-currentRun.startedAt)/1000));
+ const archive=loadReportArchive();
+ archive.push({student:{...student},run:JSON.parse(JSON.stringify(currentRun)),savedAt:new Date().toISOString()});
+ localStorage.setItem("l2reports",JSON.stringify(archive));
+ currentRun=null;reportReady=false;printOpened=false;student={};
+ show("welcome");
+ alert("Percorso terminato. Il report è stato salvato nell’Area docente.");
+}
+function fmtDate(d){return new Date(d).toLocaleString("it-IT")}
+function fmtTime(s){return `${Math.floor(s/60)} min ${s%60} sec`}
+function showReport(){
+ clearInterval(interval);reportReady=true;printOpened=false;
+ document.getElementById("reportStudent").textContent=`Alunno/a: ${student.first} ${student.last} · Classe: ${student.cl} · Data: ${fmtDate(new Date())}`;
+ renderReport();
+ document.getElementById("printRequired").classList.remove("hidden");
+ document.getElementById("replayButton").disabled=false;
+ show("report");
+}
+function renderReport(){
+ const rows=[];
+ let totalCorrect=0,totalWrong=0,allKnown=true;
+ sessions.forEach((run,si)=>run.activities.forEach((r,i)=>{
+  if(r.status==="Non svolta")return;
+  if(r.correct===null||r.wrong===null)allKnown=false;else{totalCorrect+=r.correct;totalWrong+=r.wrong}
+  rows.push(`<tr><td>Sessione ${si+1} · ${apps[i].nav}</td><td>${r.status}</td><td>${r.attempts}</td><td>${r.correct??"—"}</td><td>${r.wrong??"—"}</td><td>${fmtTime(r.seconds)}</td></tr>`)
+ }));
+ document.getElementById("reportRows").innerHTML=rows.join("")||'<tr><td colspan="6">Nessuna attività svolta</td></tr>';
+ const head=document.querySelector("#report table thead tr");
+ head.innerHTML="<th>Attività</th><th>Esito</th><th>Tentativi</th><th>Corrette</th><th>Errate</th><th>Tempo</th>";
+ document.getElementById("totalCorrect").textContent=allKnown?totalCorrect:"—";
+ document.getElementById("totalWrong").textContent=allKnown?totalWrong:"—";
+ document.getElementById("totalStatus").textContent=`${sessions.length} sessione/i`;
+ document.querySelector("#report tfoot tr").innerHTML=`<th colspan="2">Totale sessioni</th><th>—</th><th>${allKnown?totalCorrect:"—"}</th><th>${allKnown?totalWrong:"—"}</th><th>${fmtTime(sessions.reduce((n,r)=>n+r.duration,0))}</th>`;
+}
+function downloadReport(){
+ if(!reportReady){alert("Il report non è ancora pronto.");return}
+ const rows=[];
+ sessions.forEach((run,si)=>run.activities.forEach((r,i)=>{
+  if(r.status==="Non svolta")return;
+  rows.push(`<tr><td>Sessione ${si+1} – ${apps[i].nav}</td><td>${r.status}</td><td>${r.attempts}</td><td>${r.correct??"Non comunicato"}</td><td>${r.wrong??"Non comunicato"}</td><td>${fmtTime(r.seconds)}</td></tr>`);
+ }));
+ const doc=`<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Report Italiano L2</title><style>body{font-family:Arial,sans-serif;color:#24304a;margin:40px}h1{color:#4d68bd}p{line-height:1.5}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{border:1px solid #dfe4ef;padding:10px;text-align:left}th{background:#f1f3fa}@media print{body{margin:18mm}}</style></head><body><h1>ITALIANO L2 – Report attività</h1><p><b>Alunno/a:</b> ${escapeHtml(student.first)} ${escapeHtml(student.last)}<br><b>Classe:</b> ${escapeHtml(student.cl)}<br><b>Data di generazione:</b> ${escapeHtml(fmtDate(new Date()))}</p><table><thead><tr><th>Attività</th><th>Esito</th><th>Tentativi</th><th>Corrette</th><th>Errate</th><th>Tempo</th></tr></thead><tbody>${rows.join("")}</tbody></table><p>Le risposte corrette/errate sono riportate quando comunicate da LearningApps.</p></body></html>`;
+ const blob=new Blob([doc],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=`Report_Italiano_L2_${(student.last||"alunno").replace(/[^a-z0-9_-]/gi,"_")}.html`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ printOpened=true;
+ document.getElementById("printRequired").textContent="Report scaricato. Per ottenere anche il PDF, usa il pulsante Stampa / Salva PDF.";
+ document.getElementById("replayButton").disabled=false;
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function printReport(){
+ if(!reportReady){alert("Il report non è ancora pronto.");return}
+ printOpened=true;window.print();
+ document.getElementById("printRequired").textContent="Stampa avviata. Puoi salvare il report in PDF dalla finestra di stampa del browser.";
+ document.getElementById("replayButton").disabled=false;
+}
+function replayPath(){
+ if(!printOpened){alert("Prima stampa o salva il report in PDF.");return}
+ if(!confirm("Vuoi iniziare una nuova sessione? I risultati della sessione precedente resteranno nel report finale."))return;
+ reportReady=false;printOpened=false;beginRun();index=0;show("game");loadActivity();
+}
+window.addEventListener("beforeunload",e=>{
+ if((reportReady&&!printOpened)||(!reportReady&&student.first)){
+   e.preventDefault();e.returnValue="Prima di uscire, stampa o salva il report in PDF.";
+ }
+});
+function goHome(){const inGame=!document.getElementById("game").classList.contains("hidden");if(inGame&&currentRun&&student.first&&!confirm("Vuoi tornare alla pagina iniziale? La sessione non completata non verrà salvata."))return;clearInterval(interval);document.getElementById("learningApp").src="about:blank";student={};currentRun=null;sessions=[];reportReady=false;printOpened=false;show("welcome")}
+function backToWelcome(){goHome()}
+function clearTeacherReports(){const archive=loadReportArchive();if(!archive.length){alert("Non ci sono report da eliminare.");return}if(!confirm(`Vuoi eliminare definitivamente tutti i ${archive.length} report salvati su questo dispositivo?`))return;localStorage.removeItem("l2reports");renderTeacherReports()}
+function renderTeacherReports(){
+ const box=document.getElementById("teacherReports");if(!box)return;
+ const archive=loadReportArchive();
+ if(!archive.length){box.innerHTML='<p class="muted">Non ci sono ancora report registrati su questo dispositivo.</p>';return}
+ box.innerHTML=archive.map((entry,i)=>{
+  const rows=entry.run.activities.map((r,j)=>`<tr><td>${apps[j].nav}</td><td><b>${r.status}</b></td><td>${r.attempts||0}</td><td>${r.correct??"—"}</td><td>${r.wrong??"—"}</td><td>${fmtTime(r.seconds||0)}</td></tr>`).join("");
+  return `<div class="teacher" style="background:white"><b>${escapeHtml(entry.student.first)} ${escapeHtml(entry.student.last)}</b> · Classe ${escapeHtml(entry.student.cl)}<br><small>${fmtDate(entry.savedAt)}</small><table class="results"><thead><tr><th>Attività</th><th>Esito</th><th>Tentativi</th><th>Corrette</th><th>Errate</th><th>Tempo</th></tr></thead><tbody>${rows}</tbody></table><button class="soft" onclick="downloadOneTeacherReport(${i})">Scarica questo report</button></div>`;
+ }).join("");
+}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function downloadTeacherFile(content,name){const blob=new Blob([content],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+function downloadOneTeacherReport(i){
+ const e=loadReportArchive()[i];if(!e)return;
+ const rows=e.run.activities.map((r,j)=>`<tr><td>${apps[j].nav}</td><td>${r.status}</td><td>${r.attempts||0}</td><td>${r.correct??"—"}</td><td>${r.wrong??"—"}</td><td>${fmtTime(r.seconds||0)}</td></tr>`).join("");
+ const doc=`<!doctype html><html lang="it"><meta charset="utf-8"><title>Report alunno</title><h1>ITALIANO L2 – Report</h1><p>${escapeHtml(e.student.first)} ${escapeHtml(e.student.last)} · ${escapeHtml(e.student.cl)} · ${escapeHtml(fmtDate(e.savedAt))}</p><table border="1" cellpadding="8"><tr><th>Attività</th><th>Esito</th><th>Tentativi</th><th>Corrette</th><th>Errate</th><th>Tempo</th></tr>${rows}</table></html>`;
+ downloadTeacherFile(doc,`Report_${e.student.last}_${e.student.first}.html`);
+}
+function downloadAllTeacherReports(){
+ const a=loadReportArchive();if(!a.length){alert("Non ci sono report da scaricare.");return}
+ const body=a.map((e,i)=>`<section><h2>${escapeHtml(e.student.first)} ${escapeHtml(e.student.last)} – ${escapeHtml(e.student.cl)}</h2>${e.run.activities.map((r,j)=>`<p>${apps[j].nav}: <b>${escapeHtml(r.status)}</b> · tentativi ${r.attempts||0} · corrette ${r.correct??"—"} · errate ${r.wrong??"—"} · ${fmtTime(r.seconds||0)}</p>`).join("")}</section><hr>`).join("");
+ downloadTeacherFile(`<!doctype html><html lang="it"><meta charset="utf-8"><h1>Archivio report Italiano L2</h1>${body}</html>`,"Archivio_report_Italiano_L2.html");
+}
+function openTeacher(){clearInterval(interval);show("teacher");document.getElementById("teacherLogin").classList.remove("hidden");document.getElementById("teacherSettings").classList.add("hidden");document.getElementById("teacherPassword").value=""}
+function closeTeacher(){show("welcome")}
+function unlockTeacher(){
+ if(document.getElementById("teacherPassword").value!=="doc2026"){document.getElementById("loginError").classList.remove("hidden");return}
+ document.getElementById("loginError").classList.add("hidden");document.getElementById("teacherLogin").classList.add("hidden");document.getElementById("teacherSettings").classList.remove("hidden");renderTeacherReports();
+ document.querySelectorAll('input[name="progression"]').forEach(x=>x.checked=x.value===settings.progression);
+ document.getElementById("timerSettings").innerHTML=apps.map((a,i)=>{let n=Number(settings.timers[i]??120);return `<div><div style="font-weight:750;margin-bottom:7px">Scheda ${i+2}</div><div class="field">Minuti<input type="number" min="0" max="180" id="min${i}" value="${Math.floor(n/60)}"></div><div class="field" style="margin-top:7px">Secondi<input type="number" min="0" max="59" id="sec${i}" value="${n%60}"></div></div>`}).join("");
+}
+function saveTeacher(){
+ settings.timers=apps.map((a,i)=>{let m=Math.max(0,Math.min(180,Number(document.getElementById("min"+i).value)||0)),s=Math.max(0,Math.min(59,Number(document.getElementById("sec"+i).value)||0));return m*60+s});
+ settings.progression=document.querySelector('input[name="progression"]:checked')?.value||"sequential";
+ localStorage.setItem("l2teacher",JSON.stringify(settings));
+ document.getElementById("savedMessage").textContent="Impostazioni salvate su questo dispositivo.";document.getElementById("savedMessage").classList.remove("hidden");
+}
+</script>
+</body></html>
